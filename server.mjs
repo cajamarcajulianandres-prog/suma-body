@@ -38,6 +38,8 @@ const server = createServer((req, res) => {
 
 });
 
-server.listen(3003, '127.0.0.1', () => {
-    console.log('Servicio SUMA BODY en 127.0.0.1:3003');
+const PORT = process.env.PORT || 3003;
+
+server.listen(PORT, '0.0.0.0', () => {
+    console.log(`Servicio SUMA BODY en 0.0.0.0:${PORT}`);
 });
