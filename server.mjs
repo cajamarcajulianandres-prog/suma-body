@@ -25,17 +25,18 @@ const server = createServer((req, res) => {
     });
 
     req.on('end', () => {
+    try {
         const datos = JSON.parse(body);
         const num1 = parseFloat(datos.num1);
         const num2 = parseFloat(datos.num2);
-
         const resultado = num1 + num2;
-
         let respuesta = { "resultado": resultado }
         let respuestaJson = JSON.stringify(respuesta);
         res.end(respuestaJson);
-    });
-
+    } catch(e) {
+        res.end(JSON.stringify({ "error": "JSON invalido" }));
+    }
+});
 });
 
 const PORT = process.env.PORT || 3003;
